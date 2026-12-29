@@ -55,6 +55,9 @@ cp my_create3_controller/multi_controller.py \
 
 cd ~/create3_ws && source /opt/ros/jazzy/setup.bash
 colcon build --base-paths src --packages-select my_create3_controller --symlink-install
+
+cp ~/repos/RCS_Multi_robots_SLAM/worlds/intel_lite.sdf ~/create3_ws/src/create3_lite_sim/worlds/
+cd ~/create3_ws && colcon build --base-paths src --packages-select create3_lite_sim --symlink-install
 ```
 
 `multi_controller.py` imports the controller classes from `my_create3_controller`,
@@ -89,27 +92,6 @@ It stops by itself when the time is up, and stops the robots before exiting.
 
 `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` keeps the robots' topics on your own
 computer, so nothing goes out on your home network. Use it in both terminals.
-
-## Options
-
-| Variable / argument | Script | Default | Meaning |
-|---|---|---|---|
-| `WORLD`, `N` (arguments) | `run_sim.sh` | – | World name (e.g. `intel_lite`) and number of robots |
-| `SPAWN` | `run_sim.sh` | 5 points for `room_a` | Spawn points `"x,y x,y ..."`; at least N points |
-| `HEADLESS` | `run_sim.sh` | `true` | `false` opens the Gazebo window (much slower with many robots) |
-| `BATCH` | `run_sim.sh` | `5` | Robots spawned together before waiting for their odometry |
-| `LOG_DIR` | `run_sim.sh` | `runs/sim_<world>_<time>` | Where Gazebo and spawn output is written |
-| `N`, `SIM_SECONDS`, `OUT_DIR` (arguments) | `run_controllers.sh` | `OUT_DIR` = `runs/ctrl_<controller>_<N>_<time>` | Number of robots, sim seconds to run, log folder |
-| `CONTROLLER` | `run_controllers.sh` | `motion_segment` | `motion_segment` (bump-and-turn) or `motion_memory` (memory-based exploration) |
-| `PROCS` | `run_controllers.sh` | `1` | Split the robots over several processes if one can't keep up |
-| `ROS_DOMAIN_ID_RECORD` | both | `78` | ROS domain. Must be the same in both terminals |
-
-`multi_controller.py` can also be started directly:
-
-```bash
-python3 -m my_create3_controller.multi_controller --n 20 --first 0 \
-    --sim-seconds 720 --out DIR --controller motion_memory [--wait 600] [--verbose]
-```
 
 ## Output
 
