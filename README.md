@@ -72,7 +72,6 @@ space and at least 1 m apart.
 
 ```bash
 cd ~/create3_ws/scripts
-export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 SPAWN="2.32,5.93 -11.73,-10.73 -5.97,2.32 ..." bash run_sim.sh intel_lite 30
 ```
 
@@ -82,7 +81,6 @@ Wait for `READY: 30 robots`.
 
 ```bash
 cd ~/create3_ws/scripts
-export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 CONTROLLER=motion_memory bash run_controllers.sh 30 720 ~/create3_ws/runs/intel_mem_30_run1
 ```
 
