@@ -1,4 +1,5 @@
 # RCS Multi-Robot SLAM: large multi-robot simulation runs
+@Xiangjun Meng
 
 Scripts for running **20–50 iRobot Create 3 robots** in Gazebo on one computer.
 
